@@ -1,0 +1,60 @@
+Frontend with groq
+!pip install -U langchain-groq
+from langchain_groq import ChatGroq
+import os
+from google.colab import userdata
+groq = userdata.get('groq')
+os.environ['GROQ_API_KEY'] = groq
+model = ChatGroq(
+    model="openai/gpt-oss-120b")
+model
+messages = [
+    # System Prompt
+    ("system", "You are a helpful assistant that translates English to Hindi. Translate the user sentence."),
+    # Human Prompt
+    ("human", "I love programming.")
+]
+response = model.invoke(messages)
+response.content
+!pip install -q langchain-groq gradio
+
+from langchain_groq import ChatGroq
+import os
+import gradio as gr
+from google.colab import userdata
+
+# Get Groq API Key
+groq = userdata.get('groq')
+os.environ['GROQ_API_KEY'] = groq
+
+# Initialize model
+model = ChatGroq(
+    model="openai/gpt-oss-120b"
+)
+
+# Function to translate English to Hindi
+def translate(text):
+
+    messages = [
+        ("system", "You are a helpful assistant that translates English to Hindi."),
+        ("human", text)
+    ]
+
+    response = model.invoke(messages)
+
+    return response.content
+
+# Create Gradio Interface
+app = gr.Interface(
+    fn=translate,
+    inputs=gr.Textbox(
+        label="Enter English Text",
+        placeholder="Enter a sentence to translate..."
+    ),
+    outputs=gr.Textbox(label="Hindi Translation"),
+    title="English to Hindi Translator",
+    description="Enter an English sentence and get its Hindi translation."
+)
+
+# Launch application
+app.launch(share=True)
