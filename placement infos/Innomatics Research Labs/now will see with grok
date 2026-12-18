@@ -1,0 +1,22 @@
+from groq import Groq
+now will see with grok
+from google.colab import userdata
+groq = userdata.get('groq2') 
+import os
+os.environ['GROQ_API_KEY'] = groq
+create a client
+client = Groq()
+now I want to interract with Groq LLM, and for this we need LLM's
+what are the LLM's available with Groq
+select a LLM and interact with LLM. ----> openai/gpt-oss-120b
+reponse = client.chat.completions.create(
+    messages=[
+        {
+            "role": "user",
+            "content": "what are the advantages of generative ai",
+        }
+    ],
+    model="openai/gpt-oss-120b",
+)
+
+reponse.choices[0].message.content
