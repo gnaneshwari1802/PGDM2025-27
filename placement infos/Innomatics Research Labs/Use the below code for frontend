@@ -1,0 +1,32 @@
+Use the below code for frontend
+!pip install -q gradio google-genai
+from google import genai 
+from google.colab import userdata
+
+client = genai.Client(
+    api_key=userdata.get('gemini1')
+) 
+import gradio as gr
+
+def generate_response(prompt):
+
+    try:
+        response = client.models.generate_content(
+            model='gemini-3.5-flash-lite',
+            contents=prompt
+        )
+
+        return response.text
+
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+
+demo = gr.Interface(
+    fn=generate_response,
+    inputs=gr.Textbox(label="Enter your prompt"),
+    outputs=gr.Textbox(label="Gemini Response"),
+    title="Gemini AI Application"
+)
+
+demo.launch(share=True, show_error=True) 
