@@ -1,0 +1,3 @@
+Frontend code using Groq
+!pip install groq
+from groq import Groq
