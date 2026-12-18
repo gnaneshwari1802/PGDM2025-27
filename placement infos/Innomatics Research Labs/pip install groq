@@ -1,0 +1,47 @@
+cell 1
+!pip install groq
+from groq import Groq
+
+
+cell 2
+import os
+from groq import Groq
+
+os.environ["GROQ_API_KEY"] = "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"
+
+client = Groq(
+    api_key=os.environ["GROQ_API_KEY"]
+)
+
+cell 3
+import gradio as gr
+from groq import Groq
+import os
+
+def generate_response(prompt):
+
+    try:
+        response = client.chat.completions.create(
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            model="openai/gpt-oss-120b"
+        )
+
+        return response.choices[0].message.content
+
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+
+demo = gr.Interface(
+    fn=generate_response,
+    inputs=gr.Textbox(label="Enter your prompt"),
+    outputs=gr.Textbox(label="Groq Response"),
+    title="Groq AI Application"
+)
+
+demo.launch(share=True, show_error=True)
