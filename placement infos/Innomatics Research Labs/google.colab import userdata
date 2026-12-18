@@ -1,0 +1,7 @@
+from google.colab import userdata
+groq = userdata.get('groq2')
+
+import os
+os.environ['GROQ_API_KEY'] = groq
+
+client = Groq()
