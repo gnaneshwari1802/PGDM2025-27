@@ -1,0 +1,3 @@
+https://aistudio.google.com/api-keys
+!pip install google-genai
+from google import genai
