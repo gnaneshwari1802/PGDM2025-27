@@ -1,0 +1,9 @@
+initiate the client
+client = genai.Client()
+client
+interact with model
+response = client.models.generate_content(
+    model='gemini-3.5-flash-lite',
+    contents='What are the advantages of gemini over other providers',  ## user/human prompt
+)
+response.text
