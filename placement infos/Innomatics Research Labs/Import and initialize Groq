@@ -1,0 +1,27 @@
+Install libraries
+!pip install -q langchain langchain-groq
+Import and initialize Groq
+from langchain_groq import ChatGroq
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from google.colab import userdata
+import os
+
+os.environ["GROQ_API_KEY"] = userdata.get("groq")
+##Create Prompt Template (PT)
+
+prompt = ChatPromptTemplate.from_template(
+    "Explain {topic} in simple English with one real-world example."
+)
+create the model
+model = ChatGroq(model="openai/gpt-oss-120b")
+chain = prompt | model
+response = chain.invoke({"topic": "Generative AI"})
+
+print(response)
+parser
+parser = StrOutputParser()
+chain = prompt | model |parser
+response = chain.invoke({"topic": "Generative AI"})
+
+print(response)
