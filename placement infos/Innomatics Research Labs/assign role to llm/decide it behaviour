@@ -1,0 +1,13 @@
+#assign role to llm/ decide it behaviour
+
+client = genai.Client()
+
+response = client.models.generate_content(
+    model='gemini-3.5-flash-lite',
+    contents='What are the advantages of gemini over other providers? ',
+    config=genai.types.GenerateContentConfig(
+        system_instruction='always response to user queries in 3 lines',
+        # -----> system Prompt
+    )
+)
+print(response.text)
