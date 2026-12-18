@@ -1,0 +1,17 @@
+##System prompt
+from IPython.display import Markdown
+reponse = client.chat.completions.create(
+    messages=[
+        {
+            "role": "user",
+            "content": "what are the advantages of generative ai",
+        },
+         {
+            "role": "system",
+            "content": "Respond to user queries concisely",
+        }
+    ],
+    model="openai/gpt-oss-120b",
+)
+
+Markdown(reponse.choices[0].message.content)
