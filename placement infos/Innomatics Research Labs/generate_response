@@ -1,0 +1,28 @@
+import gradio as gr
+
+def generate_response(prompt):
+
+    try:
+       reponse = client.chat.completions.create(
+        messages=[
+            {
+                "role": "user",
+                "content": "what are the advantages of generative ai",
+            }
+        ],
+        model="openai/gpt-oss-120b",
+    )
+       return reponse.choices[0].message.content
+
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+
+demo = gr.Interface(
+    fn=generate_response,
+    inputs=gr.Textbox(label="Enter your prompt"),
+    outputs=gr.Textbox(label="Groq Response"),
+    title="Groq AI Application"
+)
+
+demo.launch(share=True, show_error=True) 
