@@ -1,0 +1,64 @@
+!pip install -U langchain-google-genai
+from langchain_google_genai import ChatGoogleGenerativeAI
+import os
+from google.colab import userdata
+gem = userdata.get('gemini')
+os.environ['GEMINI_API_KEY'] = gem
+model = ChatGoogleGenerativeAI(
+    model="gemini-3.5-flash-lite")
+model
+messages = [
+    # System Prompt
+    ("system", "You are a helpful assistant that translates English to Hindi. Translate the user sentence."),
+    # Human Prompt
+    ("human", "I love programming.")
+]
+messages
+response = model.invoke(messages)
+response.content
+import gradio as gr
+from google import genai
+from google.colab import userdata
+
+# Get Gemini API Key
+api_key = userdata.get('gemini')
+
+# Initialize Gemini
+client = genai.Client(api_key=api_key)
+
+# Function to translate English to Hindi
+def translate(text):
+
+  try:
+    prompt = f"""
+    You are a helpful assistant that translates
+    English to Hindi.
+
+    Translate the following sentence into Hindi:
+    {text}
+    """
+
+    response = client.models.generate_content(
+        model="gemini-3.5-flash",
+        contents=prompt
+    )
+
+    return response.text
+
+  except Exception as e:
+        return f"Error: {str(e)}"
+
+# Create Gradio Interface
+app = gr.Interface(
+    fn=translate,
+    inputs=gr.Textbox(
+        label="Enter English Text",
+        placeholder="Enter a sentence to translate..."
+    ),
+    outputs=gr.Textbox(label="Hindi Translation"),
+    title="English to Hindi Translator",
+    description="Translate English sentences into Hindi using Gemini AI."
+)
+
+# Launch application
+app.launch(share=True,show_error=True)
