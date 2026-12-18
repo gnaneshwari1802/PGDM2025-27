@@ -1,0 +1,6 @@
+gemini2
+import os
+from google.colab import userdata
+store the key and send it in environment
+gem_key = userdata.get('gemini2')
+os.environ['GEMINI_API_KEY'] = gem_key 
